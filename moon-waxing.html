@@ -3,6 +3,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+<meta name="robots" content="noindex, nofollow">
 <meta name="description" content="문왁싱 — 서울 관악구 시흥대로 570 3층. 구로디지털단지역 6번 출구에서 200m, 다비치안경 건물 3층. 브라질리언·페이스·바디 왁싱 전문샵. 매일 11:00–21:00, 100% 예약제.">
 <meta name="theme-color" content="#f5f0e6">
 <title>문왁싱 데모</title>
@@ -255,9 +256,34 @@ section { scroll-margin-top: 78px; }
   .chip-1 { left: 2px; }
   .chip-2 { right: 2px; top: 2px; }
 }
+
+/* 2026-12-30: 미공식 무료 시안 안내 배너 · 공식 채널 문의 블록 (가짜 문의 폼 대체) */
+.unofficial-banner { position: relative; z-index: 60; margin: 0; background: var(--ink, #1B1B1B); color: #FFFFFF; }
+.unofficial-banner-in { max-width: var(--max, 1120px); margin: 0 auto; padding: 9px 18px; display: flex; flex-wrap: wrap; align-items: center; justify-content: center; gap: 2px 8px; text-align: center; font-size: 12.5px; line-height: 1.55; font-weight: 500; letter-spacing: -0.01em; word-break: keep-all; overflow-wrap: break-word; }
+.unofficial-banner-in strong { flex: none; padding: 1px 8px; border: 1px solid rgba(255,255,255,.6); border-radius: 999px; font-size: 11px; font-weight: 800; line-height: 1.55; letter-spacing: .02em; white-space: nowrap; }
+.unofficial-banner-in span { color: rgba(255,255,255,.94); }
+@media (max-width: 520px) {
+  .unofficial-banner-in { padding: 8px 14px; font-size: 11.5px; line-height: 1.55; gap: 2px 6px; }
+  .unofficial-banner-in strong { font-size: 10.5px; padding: 1px 7px; }
+}
+.official-channels { color: var(--ink, #1B1B1B); }
+.official-channels h3 { margin: 0 0 8px; font-size: 19px; font-weight: 800; line-height: 1.4; letter-spacing: -0.02em; color: var(--ink, #1B1B1B); }
+.official-channels p { margin: 0; font-size: 14px; line-height: 1.7; color: var(--muted, #63605B); word-break: keep-all; }
+.official-channels .oc-actions { margin-top: 18px; display: flex; flex-direction: column; gap: 10px; }
+.official-channels .oc-main { width: 100%; text-align: center; box-sizing: border-box; }
+.official-channels ul { list-style: none; margin: 14px 0 0; padding: 0; border-top: 1px solid var(--line, #E2DFD8); }
+.official-channels li { display: flex; flex-wrap: wrap; align-items: baseline; justify-content: space-between; gap: 2px 12px; padding: 10px 0; border-bottom: 1px solid var(--line, #E2DFD8); font-size: 13.5px; line-height: 1.6; }
+.official-channels li span { flex: none; font-size: 12px; font-weight: 600; letter-spacing: .02em; color: var(--faint, var(--muted, #7B7872)); }
+.official-channels li a { color: var(--ink, #1B1B1B); font-weight: 600; text-decoration: underline; text-decoration-thickness: 1px; text-underline-offset: 3px; overflow-wrap: anywhere; }
+.official-channels li a:hover { text-decoration-color: currentColor; }
 </style>
 </head>
 <body>
+
+<!-- 2026-12-30: 미공식 무료 시안 안내 배너 -->
+<div class="unofficial-banner" role="note">
+  <p class="unofficial-banner-in"><strong>미공식 무료 시안</strong> <span>하루한칸 스튜디오가 제안드린 시안입니다 · 실제 공식 홈페이지가 아니며, 예약·문의는 매장 공식 채널을 이용해 주세요.</span></p>
+</div>
 
 <header class="site-header" id="top">
   <div class="wrap header-inner">
@@ -583,54 +609,20 @@ section { scroll-margin-top: 78px; }
         <p class="contact-alt">카카오톡 채널 <a href="https://pf.kakao.com/_WHisK" target="_blank" rel="noopener">@문왁싱</a> · 네이버 톡톡 <a href="https://talk.naver.com/w47m9o" target="_blank" rel="noopener">문왁싱</a> · <a href="https://map.naver.com/p/entry/place/1159886301" target="_blank" rel="noopener">네이버 플레이스</a></p>
       </div>
 
-      <form class="form-card reveal" id="reserveForm" novalidate>
-        <div class="field-row">
-          <div class="field">
-            <label for="mw-name">성함 <span class="req">*</span></label>
-            <input id="mw-name" name="name" type="text" autocomplete="name" placeholder="홍길동" required>
-          </div>
-          <div class="field">
-            <label for="mw-phone">연락처 <span class="req">*</span></label>
-            <input id="mw-phone" name="phone" type="tel" autocomplete="tel" inputmode="tel" placeholder="010-0000-0000" required>
-          </div>
+      <!-- 2026-12-30: 가짜 문의 폼을 제거하고 공식 채널 안내로 교체 -->
+      <div class="form-card reveal official-channels">
+        <h3>공식 채널로 문의하기</h3>
+        <p>이 페이지는 공식 홈페이지가 아닌 무료 시안이라 입력 폼을 두지 않았습니다. 실제 예약·문의는 아래 공식 채널로 연락해 주세요.</p>
+        <div class="oc-actions">
+          <a class="btn btn-primary oc-main" href="https://pf.kakao.com/_WHisK" target="_blank" rel="noopener">카카오톡 채널로 문의</a>
         </div>
-        <div class="field-row">
-          <div class="field">
-            <label for="mw-menu">원하는 시술</label>
-            <select id="mw-menu" name="menu">
-              <option value="">선택해 주세요</option>
-              <option>브라질리언 왁싱</option>
-              <option>비키니 왁싱</option>
-              <option>페이스 왁싱</option>
-              <option>바디 왁싱</option>
-              <option>커플 왁싱</option>
-              <option>남성 왁싱</option>
-              <option>회차권 문의</option>
-              <option>상담 후 결정</option>
-            </select>
-          </div>
-          <div class="field">
-            <label for="mw-date">희망 날짜</label>
-            <input id="mw-date" name="date" type="date">
-          </div>
-        </div>
-        <div class="field">
-          <label for="mw-time">희망 시간대</label>
-          <select id="mw-time" name="time">
-            <option value="">선택해 주세요</option>
-            <option>11:00 – 14:00</option>
-            <option>14:00 – 18:00</option>
-            <option>18:00 – 20:00</option>
-            <option>상관없음</option>
-          </select>
-        </div>
-        <div class="field">
-          <label for="mw-msg">문의 내용</label>
-          <textarea id="mw-msg" name="message" placeholder="원하는 부위나 궁금한 점을 편하게 적어 주세요."></textarea>
-        </div>
-        <button class="btn btn-primary form-submit" type="submit">예약 문의 보내기</button>
-        <p class="form-status" id="formStatus" role="status" aria-live="polite">데모 화면입니다. 실제 연결 시 바로 예약/문의로 이어집니다.</p>
-      </form>
+        <ul>
+          <li><span>네이버 톡톡</span><a href="https://talk.naver.com/w47m9o" target="_blank" rel="noopener">네이버 톡톡</a></li>
+          <li><span>전화</span><a href="tel:01044619125">010-4461-9125</a></li>
+          <li><span>인스타그램</span><a href="https://www.instagram.com/moonwaxing_/" target="_blank" rel="noopener">@moonwaxing_</a></li>
+          <li><span>네이버 블로그</span><a href="https://blog.naver.com/ijysnum" target="_blank" rel="noopener">네이버 블로그</a></li>
+        </ul>
+      </div>
     </div>
   </section>
 </main>
@@ -706,47 +698,6 @@ section { scroll-margin-top: 78px; }
     });
   }
 
-  var dateInput = document.getElementById('mw-date');
-  if (dateInput) {
-    var now = new Date();
-    var y = now.getFullYear();
-    var m = String(now.getMonth() + 1).padStart(2, '0');
-    var d = String(now.getDate()).padStart(2, '0');
-    dateInput.min = y + '-' + m + '-' + d;
-  }
-
-  var form = document.getElementById('reserveForm');
-  var statusEl = document.getElementById('formStatus');
-  var DEMO_MSG = '데모 화면입니다. 실제 연결 시 바로 예약/문의로 이어집니다.';
-  if (form) {
-    form.addEventListener('submit', function (e) {
-      e.preventDefault();
-      var fName = form.elements['name'];
-      var fPhone = form.elements['phone'];
-      var name = fName.value.trim();
-      var phone = fPhone.value.trim().replace(/[^0-9]/g, '');
-      statusEl.classList.remove('ok', 'err');
-      if (!name) {
-        statusEl.textContent = '성함을 입력해 주세요.';
-        statusEl.classList.add('err');
-        fName.focus();
-        return;
-      }
-      if (phone.length < 9) {
-        statusEl.textContent = '연락처를 정확히 입력해 주세요.';
-        statusEl.classList.add('err');
-        fPhone.focus();
-        return;
-      }
-      var menu = form.elements['menu'].value;
-      statusEl.textContent = name + '님, ' + (menu ? menu + ' ' : '') + '예약 문의가 접수된 것처럼 표시됩니다. ' + DEMO_MSG;
-      statusEl.classList.add('ok');
-      var btn = form.querySelector('button[type="submit"]');
-      var original = btn.textContent;
-      btn.textContent = '확인 완료 ✓';
-      setTimeout(function () { btn.textContent = original; }, 2200);
-    });
-  }
 })();
 </script>
 </body>

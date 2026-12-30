@@ -3,6 +3,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+<meta name="robots" content="noindex, nofollow">
 <meta name="description" content="헤펠레목공방 가산디지털단지역점(우드웨이브) — 서울 금천구 가산디지털2로 108 뉴티캐슬 지하 1층 B109호. 독일 헤펠레 하드웨어와 AURO 천연 오일을 쓰는 목공방. 주문 가구 제작, 가구 수리·리폼, 원목 독서대, 목공 수업.">
 <title>헤펠레목공방 가산점 데모</title>
 <style>
@@ -253,9 +254,34 @@ section { scroll-margin-top: 78px; }
   .chip-1 { left: 2px; }
   .chip-2 { right: 2px; top: 2px; }
 }
+
+/* 2026-12-30: 미공식 무료 시안 안내 배너 · 공식 채널 문의 블록 (가짜 문의 폼 대체) */
+.unofficial-banner { position: relative; z-index: 60; margin: 0; background: var(--ink, #1B1B1B); color: #FFFFFF; }
+.unofficial-banner-in { max-width: var(--max, 1120px); margin: 0 auto; padding: 9px 18px; display: flex; flex-wrap: wrap; align-items: center; justify-content: center; gap: 2px 8px; text-align: center; font-size: 12.5px; line-height: 1.55; font-weight: 500; letter-spacing: -0.01em; word-break: keep-all; overflow-wrap: break-word; }
+.unofficial-banner-in strong { flex: none; padding: 1px 8px; border: 1px solid rgba(255,255,255,.6); border-radius: 999px; font-size: 11px; font-weight: 800; line-height: 1.55; letter-spacing: .02em; white-space: nowrap; }
+.unofficial-banner-in span { color: rgba(255,255,255,.94); }
+@media (max-width: 520px) {
+  .unofficial-banner-in { padding: 8px 14px; font-size: 11.5px; line-height: 1.55; gap: 2px 6px; }
+  .unofficial-banner-in strong { font-size: 10.5px; padding: 1px 7px; }
+}
+.official-channels { color: var(--ink, #1B1B1B); }
+.official-channels h3 { margin: 0 0 8px; font-size: 19px; font-weight: 800; line-height: 1.4; letter-spacing: -0.02em; color: var(--ink, #1B1B1B); }
+.official-channels p { margin: 0; font-size: 14px; line-height: 1.7; color: var(--muted, #63605B); word-break: keep-all; }
+.official-channels .oc-actions { margin-top: 18px; display: flex; flex-direction: column; gap: 10px; }
+.official-channels .oc-main { width: 100%; text-align: center; box-sizing: border-box; }
+.official-channels ul { list-style: none; margin: 14px 0 0; padding: 0; border-top: 1px solid var(--line, #E2DFD8); }
+.official-channels li { display: flex; flex-wrap: wrap; align-items: baseline; justify-content: space-between; gap: 2px 12px; padding: 10px 0; border-bottom: 1px solid var(--line, #E2DFD8); font-size: 13.5px; line-height: 1.6; }
+.official-channels li span { flex: none; font-size: 12px; font-weight: 600; letter-spacing: .02em; color: var(--faint, var(--muted, #7B7872)); }
+.official-channels li a { color: var(--ink, #1B1B1B); font-weight: 600; text-decoration: underline; text-decoration-thickness: 1px; text-underline-offset: 3px; overflow-wrap: anywhere; }
+.official-channels li a:hover { text-decoration-color: currentColor; }
 </style>
 </head>
 <body>
+
+<!-- 2026-12-30: 미공식 무료 시안 안내 배너 -->
+<div class="unofficial-banner" role="note">
+  <p class="unofficial-banner-in"><strong>미공식 무료 시안</strong> <span>하루한칸 스튜디오가 제안드린 시안입니다 · 실제 공식 홈페이지가 아니며, 예약·문의는 매장 공식 채널을 이용해 주세요.</span></p>
+</div>
 
 <header class="site-header" id="top">
   <div class="wrap header-inner">
@@ -580,43 +606,18 @@ section { scroll-margin-top: 78px; }
         <p class="contact-alt">이메일 <b style="color:var(--ink);">woodwaves@naver.com</b><br>네이버 블로그 <a href="https://blog.naver.com/woodwaves" target="_blank" rel="noopener">blog.naver.com/woodwaves</a></p>
       </div>
 
-      <form class="form-card reveal" id="reserveForm" novalidate>
-        <div class="field-row">
-          <div class="field">
-            <label for="hw-name">성함 <span class="req">*</span></label>
-            <input id="hw-name" name="name" type="text" autocomplete="name" placeholder="홍길동" required>
-          </div>
-          <div class="field">
-            <label for="hw-phone">연락처 <span class="req">*</span></label>
-            <input id="hw-phone" name="phone" type="tel" autocomplete="tel" inputmode="tel" placeholder="010-0000-0000" required>
-          </div>
+      <!-- 2026-12-30: 가짜 문의 폼을 제거하고 공식 채널 안내로 교체 -->
+      <div class="form-card reveal official-channels">
+        <h3>공식 채널로 문의하기</h3>
+        <p>이 페이지는 공식 홈페이지가 아닌 무료 시안이라 입력 폼을 두지 않았습니다. 실제 예약·문의는 아래 공식 채널로 연락해 주세요.</p>
+        <div class="oc-actions">
+          <a class="btn btn-primary oc-main" href="tel:028581453">전화로 문의 · 02-858-1453</a>
         </div>
-        <div class="field-row">
-          <div class="field">
-            <label for="hw-type">문의 유형</label>
-            <select id="hw-type" name="type">
-              <option value="">선택해 주세요</option>
-              <option>주문 가구 제작</option>
-              <option>가구 수리</option>
-              <option>가구 리폼</option>
-              <option>원목 독서대</option>
-              <option>목공 수업</option>
-              <option>레이저 각인 · 조립 대행</option>
-              <option>기타</option>
-            </select>
-          </div>
-          <div class="field">
-            <label for="hw-date">희망 일정</label>
-            <input id="hw-date" name="date" type="date">
-          </div>
-        </div>
-        <div class="field">
-          <label for="hw-msg">문의 내용</label>
-          <textarea id="hw-msg" name="message" placeholder="가구 종류, 크기, 원하는 나무·마감, 참고 사진 등 아시는 만큼 적어 주세요."></textarea>
-        </div>
-        <button class="btn btn-primary form-submit" type="submit">문의 보내기</button>
-        <p class="form-note">데모 시안입니다. 지금은 버튼을 눌러도 실제 전송 없이 안내 알림만 나타납니다.</p>
-      </form>
+        <ul>
+          <li><span>매장 전화</span><a href="tel:050713321453">0507-1332-1453</a></li>
+          <li><span>네이버 블로그</span><a href="https://blog.naver.com/woodwaves" target="_blank" rel="noopener">blog.naver.com/woodwaves</a></li>
+        </ul>
+      </div>
     </div>
   </section>
 </main>
@@ -692,33 +693,6 @@ section { scroll-margin-top: 78px; }
     });
   }
 
-  var dateInput = document.getElementById('hw-date');
-  if (dateInput) {
-    var now = new Date();
-    var y = now.getFullYear();
-    var m = String(now.getMonth() + 1).padStart(2, '0');
-    var d = String(now.getDate()).padStart(2, '0');
-    dateInput.min = y + '-' + m + '-' + d;
-  }
-
-  var form = document.getElementById('reserveForm');
-  if (form) {
-    form.addEventListener('submit', function (e) {
-      e.preventDefault();
-      var fName = form.elements['name'];
-      var fPhone = form.elements['phone'];
-      var name = fName.value.trim();
-      var phone = fPhone.value.trim().replace(/[^0-9]/g, '');
-      if (!name) { showToast('성함을 입력해 주세요.'); fName.focus(); return; }
-      if (phone.length < 9) { showToast('연락처를 정확히 입력해 주세요.'); fPhone.focus(); return; }
-      var type = form.elements['type'].value ? ' · ' + form.elements['type'].value : '';
-      showToast(name + '님, 문의가 접수된 것처럼 표시됩니다' + type + '. 데모 시안이라 실제 전송은 되지 않았어요.');
-      var btn = form.querySelector('button[type="submit"]');
-      var original = btn.textContent;
-      btn.textContent = '확인 완료 ✓';
-      setTimeout(function () { btn.textContent = original; }, 2200);
-    });
-  }
 })();
 </script>
 </body>

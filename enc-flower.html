@@ -3,6 +3,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+<meta name="robots" content="noindex, nofollow">
 <meta name="description" content="이앤씨플라워 — 서울 구로구 디지털로31길 41 이앤씨벤처드림타워6차 1층 109-1호. 꽃다발·꽃바구니·동양란·서양란·돈꽃박스·화환. 미리 예약하면 바로 픽업, 배달 가능. 월~금 10:00–19:00, 토 11:00–16:00.">
 <title>이앤씨플라워 데모</title>
 <style>
@@ -293,9 +294,34 @@ section { scroll-margin-top: 82px; }
   .pl-price { font-size: 20px; }
   .kw { grid-template-columns: minmax(0, 8.6em) minmax(0, 1fr) 2em; }
 }
+
+/* 2026-12-30: 미공식 무료 시안 안내 배너 · 공식 채널 문의 블록 (가짜 문의 폼 대체) */
+.unofficial-banner { position: relative; z-index: 60; margin: 0; background: var(--ink, #1B1B1B); color: #FFFFFF; }
+.unofficial-banner-in { max-width: var(--max, 1120px); margin: 0 auto; padding: 9px 18px; display: flex; flex-wrap: wrap; align-items: center; justify-content: center; gap: 2px 8px; text-align: center; font-size: 12.5px; line-height: 1.55; font-weight: 500; letter-spacing: -0.01em; word-break: keep-all; overflow-wrap: break-word; }
+.unofficial-banner-in strong { flex: none; padding: 1px 8px; border: 1px solid rgba(255,255,255,.6); border-radius: 999px; font-size: 11px; font-weight: 800; line-height: 1.55; letter-spacing: .02em; white-space: nowrap; }
+.unofficial-banner-in span { color: rgba(255,255,255,.94); }
+@media (max-width: 520px) {
+  .unofficial-banner-in { padding: 8px 14px; font-size: 11.5px; line-height: 1.55; gap: 2px 6px; }
+  .unofficial-banner-in strong { font-size: 10.5px; padding: 1px 7px; }
+}
+.official-channels { color: var(--ink, #1B1B1B); }
+.official-channels h3 { margin: 0 0 8px; font-size: 19px; font-weight: 800; line-height: 1.4; letter-spacing: -0.02em; color: var(--ink, #1B1B1B); }
+.official-channels p { margin: 0; font-size: 14px; line-height: 1.7; color: var(--muted, #63605B); word-break: keep-all; }
+.official-channels .oc-actions { margin-top: 18px; display: flex; flex-direction: column; gap: 10px; }
+.official-channels .oc-main { width: 100%; text-align: center; box-sizing: border-box; }
+.official-channels ul { list-style: none; margin: 14px 0 0; padding: 0; border-top: 1px solid var(--line, #E2DFD8); }
+.official-channels li { display: flex; flex-wrap: wrap; align-items: baseline; justify-content: space-between; gap: 2px 12px; padding: 10px 0; border-bottom: 1px solid var(--line, #E2DFD8); font-size: 13.5px; line-height: 1.6; }
+.official-channels li span { flex: none; font-size: 12px; font-weight: 600; letter-spacing: .02em; color: var(--faint, var(--muted, #7B7872)); }
+.official-channels li a { color: var(--ink, #1B1B1B); font-weight: 600; text-decoration: underline; text-decoration-thickness: 1px; text-underline-offset: 3px; overflow-wrap: anywhere; }
+.official-channels li a:hover { text-decoration-color: currentColor; }
 </style>
 </head>
 <body id="top">
+
+<!-- 2026-12-30: 미공식 무료 시안 안내 배너 -->
+<div class="unofficial-banner" role="note">
+  <p class="unofficial-banner-in"><strong>미공식 무료 시안</strong> <span>하루한칸 스튜디오가 제안드린 시안입니다 · 실제 공식 홈페이지가 아니며, 예약·문의는 매장 공식 채널을 이용해 주세요.</span></p>
+</div>
 
 <header class="site-header" id="siteHeader">
   <div class="wrap header-inner">
@@ -720,54 +746,20 @@ section { scroll-margin-top: 82px; }
         <p class="contact-alt">매장 전화 <a href="tel:050713890454">0507-1389-0454</a><br>네이버 톡톡 <a href="https://talk.naver.com/w4dhde" target="_blank" rel="noopener">talk.naver.com/w4dhde</a></p>
       </div>
 
-      <form class="form-card reveal" id="orderForm" novalidate>
-        <div class="field-row">
-          <div class="field">
-            <label for="ef-name">주문하시는 분 성함 <span class="req">*</span></label>
-            <input id="ef-name" name="name" type="text" autocomplete="name" placeholder="홍길동" required>
-          </div>
-          <div class="field">
-            <label for="ef-phone">연락처 <span class="req">*</span></label>
-            <input id="ef-phone" name="phone" type="tel" autocomplete="tel" inputmode="tel" placeholder="010-0000-0000" required>
-          </div>
+      <!-- 2026-12-30: 가짜 문의 폼을 제거하고 공식 채널 안내로 교체 -->
+      <div class="form-card reveal official-channels">
+        <h3>공식 채널로 문의하기</h3>
+        <p>이 페이지는 공식 홈페이지가 아닌 무료 시안이라 입력 폼을 두지 않았습니다. 실제 예약·문의는 아래 공식 채널로 연락해 주세요.</p>
+        <div class="oc-actions">
+          <a class="btn btn-primary oc-main" href="https://talk.naver.com/w4dhde" target="_blank" rel="noopener">네이버 톡톡으로 문의</a>
         </div>
-        <div class="field-row">
-          <div class="field">
-            <label for="ef-type">문의 유형</label>
-            <select id="ef-type" name="type">
-              <option value="">선택해 주세요</option>
-              <option>꽃다발</option>
-              <option>꽃바구니 · 플라워박스</option>
-              <option>동양란 · 서양란</option>
-              <option>축하 · 근조 화환</option>
-              <option>화분 · 조화리스</option>
-              <option>돈꽃박스</option>
-              <option>기업 · 단체 주문</option>
-              <option>기타</option>
-            </select>
-          </div>
-          <div class="field">
-            <label for="ef-date">받으실 날짜</label>
-            <input id="ef-date" name="date" type="date">
-          </div>
-        </div>
-        <div class="field">
-          <label for="ef-way">받는 방법</label>
-          <select id="ef-way" name="way">
-            <option value="">선택해 주세요</option>
-            <option>매장 픽업</option>
-            <option>배달</option>
-            <option>상담 후 결정</option>
-          </select>
-        </div>
-        <div class="field">
-          <label for="ef-msg">문의 내용</label>
-          <textarea id="ef-msg" name="message" placeholder="원하는 색감·꽃, 예산, 받으시는 분과 장소 등을 적어 주시면 빠르게 안내드려요."></textarea>
-        </div>
-        <button class="btn btn-primary form-submit" type="submit">주문 문의 보내기</button>
-        <p class="form-status" id="orderStatus" role="status" aria-live="polite"></p>
-        <p class="form-note">데모 시안입니다. 지금은 버튼을 눌러도 실제 전송 없이 안내만 나타납니다.</p>
-      </form>
+        <ul>
+          <li><span>전화</span><a href="tel:050713890454">0507-1389-0454</a></li>
+          <li><span>전화 · 문자</span><a href="tel:01024605423">010-2460-5423</a></li>
+          <li><span>네이버 예약</span><a href="https://m.booking.naver.com/booking/6/bizes/876424" target="_blank" rel="noopener">네이버 예약</a></li>
+          <li><span>인스타그램</span><a href="https://www.instagram.com/enc_flower" target="_blank" rel="noopener">@enc_flower</a></li>
+        </ul>
+      </div>
     </div>
   </section>
 </main>
@@ -864,32 +856,6 @@ section { scroll-margin-top: 82px; }
     btn.addEventListener('click', function () { showToast(btn.getAttribute('data-toast')); });
   });
 
-  var dateInput = document.getElementById('ef-date');
-  if (dateInput) {
-    var now = new Date();
-    dateInput.min = now.getFullYear() + '-' + String(now.getMonth() + 1).padStart(2, '0') + '-' + String(now.getDate()).padStart(2, '0');
-  }
-
-  var form = document.getElementById('orderForm');
-  var statusEl = document.getElementById('orderStatus');
-  if (form && statusEl) {
-    form.addEventListener('submit', function (e) {
-      e.preventDefault();
-      statusEl.classList.remove('err');
-      var fName = form.elements['name'];
-      var fPhone = form.elements['phone'];
-      var name = fName.value.trim();
-      var phone = fPhone.value.trim().replace(/[^0-9]/g, '');
-      if (!name) { statusEl.textContent = '성함을 입력해 주세요.'; statusEl.classList.add('err'); fName.focus(); return; }
-      if (phone.length < 9) { statusEl.textContent = '연락처를 정확히 입력해 주세요.'; statusEl.classList.add('err'); fPhone.focus(); return; }
-      var type = form.elements['type'].value ? ' · ' + form.elements['type'].value : '';
-      statusEl.textContent = name + '님, 주문 문의가 접수된 것처럼 표시됩니다' + type + '. 데모 화면이라 실제 전송은 되지 않았어요.';
-      var btn = form.querySelector('button[type="submit"]');
-      var original = btn.textContent;
-      btn.textContent = '확인 완료 ✓';
-      setTimeout(function () { btn.textContent = original; }, 2200);
-    });
-  }
 })();
 </script>
 </body>
