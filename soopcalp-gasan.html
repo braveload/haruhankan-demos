@@ -166,7 +166,7 @@ p { text-wrap: pretty; }
 .offer-row:last-child { border-bottom: 0; }
 .offer-row .name { font-family: var(--serif); font-weight: 700; font-size: clamp(19px, 2vw, 25px); line-height: 1.4; letter-spacing: -0.025em; color: var(--ink); }
 .offer-row .name small { display: block; margin-top: 2px; font-family: var(--sans); font-weight: 500; font-size: 12.5px; letter-spacing: 0; color: var(--accent); }
-.offer-row .price { font-family: var(--latin); font-weight: 600; font-size: clamp(22px, 2.3vw, 30px); line-height: 1.2; color: var(--ink); font-variant-numeric: tabular-nums; white-space: nowrap; }
+.offer-row .price { font-family: var(--latin); font-weight: 600; font-size: clamp(22px, 2.3vw, 30px); line-height: 1.2; color: var(--ink); font-variant-numeric: lining-nums tabular-nums; font-feature-settings: "lnum" 1, "tnum" 1; white-space: nowrap; }
 .offer-row .price span { font-family: var(--sans); font-size: 13px; font-weight: 500; color: var(--muted); margin-left: 4px; }
 .offer-note { margin-top: 20px; font-size: 13.5px; line-height: 1.85; color: var(--faint); max-width: 44em; }
 .offer-copy p { margin-top: 16px; font-size: 15.5px; line-height: 1.95; color: var(--text); }
@@ -187,7 +187,7 @@ p { text-wrap: pretty; }
 /* contact */
 .contact-grid { display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 6fr); gap: clamp(28px, 5vw, 76px); align-items: start; }
 .contact-label { font-size: 13px; color: var(--faint); }
-.contact-phone { display: inline-block; margin-top: 4px; font-family: var(--latin); font-weight: 600; font-size: clamp(34px, 3.7vw, 50px); line-height: 1.1; letter-spacing: 0.01em; color: var(--ink); font-variant-numeric: tabular-nums; transition: color .2s ease; }
+.contact-phone { display: inline-block; margin-top: 4px; font-family: var(--latin); font-weight: 600; font-size: clamp(34px, 3.7vw, 50px); line-height: 1.1; letter-spacing: 0.01em; color: var(--ink); font-variant-numeric: lining-nums tabular-nums; font-feature-settings: "lnum" 1, "tnum" 1; transition: color .2s ease; }
 .contact-phone:hover { color: var(--accent); }
 .contact-sub { margin-top: 14px; max-width: 30em; font-size: 14.5px; line-height: 1.85; color: var(--muted); }
 .contact-sub a { color: var(--ink); border-bottom: 1px solid var(--line-strong); transition: color .2s ease, border-color .2s ease; }
