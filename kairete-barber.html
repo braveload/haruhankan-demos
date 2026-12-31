@@ -110,7 +110,7 @@ p { text-wrap: pretty; }
 /* hero */
 .hero { background: var(--night); color: var(--cream); }
 .hero-grid { display: grid; grid-template-columns: minmax(0, 1.02fr) minmax(0, 0.98fr); min-height: clamp(520px, calc(100vh - var(--header-h) - 40px), 760px); }
-.hero-copy { display: flex; flex-direction: column; justify-content: center; padding: clamp(44px, 5vw, 84px) clamp(24px, 4vw, 64px) clamp(44px, 5vw, 84px) var(--pad); }
+.hero-copy { display: flex; flex-direction: column; justify-content: center; padding: clamp(44px, 5vw, 84px) clamp(24px, 4vw, 64px) clamp(44px, 5vw, 84px) max(var(--pad), calc((100vw - var(--max)) / 2 + var(--pad))); }
 .hero-copy > * { max-width: 30em; }
 .hero-loc { font-size: 13px; letter-spacing: 0.01em; color: var(--brass); line-height: 1.7; }
 .hero-title { margin-top: 16px; font-family: var(--serif); font-weight: 700; font-size: clamp(36px, 4.3vw, 60px); line-height: 1.24; letter-spacing: -0.02em; color: var(--cream-strong); }
